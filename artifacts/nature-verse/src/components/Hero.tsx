@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
+import { openNoupeChat } from "@/lib/chat";
 
 export default function Hero() {
   const [, setLocation] = useLocation();
@@ -75,7 +76,7 @@ export default function Hero() {
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
             <Button size="lg" variant="outline" className="rounded-full text-base px-8 h-14 bg-white/10 hover:bg-white/20 text-white border-white/30 backdrop-blur-md"
-              onClick={() => setLocation("/ai-assistant")}>
+              onClick={openNoupeChat}>
               Ask Nature AI
             </Button>
           </div>

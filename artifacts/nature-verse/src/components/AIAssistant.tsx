@@ -1,10 +1,9 @@
-import { useState } from "react";
-import { useLocation } from "wouter";
 import { motion } from "framer-motion";
-import { Send, Bot, Leaf, ChevronRight } from "lucide-react";
+import { Bot, Leaf, MessageCircle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { openNoupeChat } from "@/lib/chat";
 
-const prompts = [
+const sampleQuestions = [
   "Why are mangrove forests important?",
   "Tell me about Asiatic lions",
   "Which plants are native to India?",
@@ -12,23 +11,7 @@ const prompts = [
   "Explain the food chain",
 ];
 
-const mockMessages = [
-  {
-    role: "assistant",
-    text: "Hello! I'm your NatureVerse AI guide. Ask me anything about the natural world — from the tiniest fungi to the largest ecosystems.",
-  },
-];
-
 export default function AIAssistant() {
-  const [, setLocation] = useLocation();
-  const [input, setInput] = useState("");
-  const [selectedPrompt, setSelectedPrompt] = useState<string | null>(null);
-
-  const handlePromptClick = (prompt: string) => {
-    setSelectedPrompt(prompt);
-    setInput(prompt);
-  };
-
   return (
     <section id="ai" className="py-24 bg-background">
       <div className="container mx-auto px-6 md:px-12">
@@ -58,7 +41,6 @@ export default function AIAssistant() {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="max-w-3xl mx-auto"
         >
-          {/* Chat Window */}
           <div className="rounded-3xl border border-border bg-card overflow-hidden shadow-2xl">
             {/* Header */}
             <div className="flex items-center gap-3 px-6 py-5 border-b border-border bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(153,50%,22%)]">
@@ -75,72 +57,54 @@ export default function AIAssistant() {
               </div>
             </div>
 
-            {/* Messages */}
-            <div className="p-6 min-h-[200px] space-y-4">
-              {mockMessages.map((msg, i) => (
-                <div key={i} className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Bot className="w-4 h-4 text-primary" />
-                  </div>
-                  <div className="bg-muted rounded-2xl rounded-tl-sm px-4 py-3 max-w-[85%]">
-                    <p className="text-foreground text-sm leading-relaxed">{msg.text}</p>
-                  </div>
+            {/* Chat preview */}
+            <div className="p-6 space-y-4">
+              <div className="flex items-start gap-3">
+                <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <Bot className="w-4 h-4 text-primary" />
                 </div>
-              ))}
-
-              {selectedPrompt && (
-                <div className="flex justify-end">
-                  <div className="bg-primary rounded-2xl rounded-tr-sm px-4 py-3 max-w-[85%]">
-                    <p className="text-primary-foreground text-sm">{selectedPrompt}</p>
-                  </div>
+                <div className="bg-muted rounded-2xl rounded-tl-sm px-4 py-3 max-w-[85%]">
+                  <p className="text-foreground text-sm leading-relaxed">
+                    Hello! I'm your NatureVerse AI guide. Ask me anything about the natural world — from ancient ecosystems to the tiniest organisms. I can answer questions about animals, plants, conservation, ecology, and more.
+                  </p>
                 </div>
-              )}
-            </div>
-
-            {/* Suggested Prompts */}
-            <div className="px-6 pb-4 flex flex-wrap gap-2">
-              {prompts.map((prompt) => (
-                <button
-                  key={prompt}
-                  onClick={() => handlePromptClick(prompt)}
-                  className={`text-xs px-3 py-2 rounded-full border transition-all duration-200 hover:scale-105 ${
-                    selectedPrompt === prompt
-                      ? "bg-primary border-primary text-primary-foreground"
-                      : "bg-muted border-border text-muted-foreground hover:border-primary hover:text-primary"
-                  }`}
-                  data-testid={`prompt-${prompt.slice(0, 10).replace(/\s/g, "-").toLowerCase()}`}
-                >
-                  {prompt}
-                </button>
-              ))}
-            </div>
-
-            {/* Input Area */}
-            <div className="px-4 pb-4">
-              <div className="flex items-center gap-3 bg-muted rounded-2xl px-4 py-3 border border-border focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
-                <input
-                  type="text"
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask anything about nature..."
-                  className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground text-sm focus:outline-none"
-                  data-testid="input-ai-query"
-                />
-                <Button
-                  size="icon"
-                  className="rounded-full w-9 h-9 flex-shrink-0 bg-primary hover:bg-primary/90"
-                  data-testid="button-send-ai"
-                >
-                  <Send className="w-4 h-4" />
-                </Button>
               </div>
+
+              {/* Suggested prompts */}
+              <div className="flex flex-wrap gap-2 pt-2">
+                {sampleQuestions.map((q) => (
+                  <button
+                    key={q}
+                    onClick={openNoupeChat}
+                    className="text-xs px-3 py-2 rounded-full border border-border bg-muted text-muted-foreground hover:border-primary hover:text-primary transition-all duration-200 hover:scale-105 cursor-pointer"
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* CTA Input */}
+            <div className="px-4 pb-6">
+              <button
+                onClick={openNoupeChat}
+                className="w-full flex items-center gap-3 bg-muted rounded-2xl px-4 py-3 border border-border hover:border-primary hover:ring-2 hover:ring-primary/20 transition-all text-left group"
+              >
+                <span className="flex-1 text-muted-foreground text-sm group-hover:text-foreground transition-colors">
+                  Ask anything about nature...
+                </span>
+                <div className="rounded-full w-9 h-9 flex-shrink-0 bg-primary flex items-center justify-center">
+                  <MessageCircle className="w-4 h-4 text-white" />
+                </div>
+              </button>
               <p className="text-xs text-muted-foreground mt-2 text-center">
+                <Sparkles className="w-3 h-3 inline mr-1" />
                 AI responses are for educational purposes. Always verify with scientific sources.
               </p>
             </div>
           </div>
 
-          {/* CTA below chat */}
+          {/* CTA below */}
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -149,12 +113,11 @@ export default function AIAssistant() {
             className="mt-8 text-center"
           >
             <Button
-              variant="outline"
-              className="rounded-full gap-2 px-6 h-12 border-primary text-primary hover:bg-primary/10"
-              onClick={() => setLocation("/ai-assistant")}
+              className="rounded-full gap-2 px-8 h-12 bg-primary hover:bg-primary/90 text-primary-foreground"
+              onClick={openNoupeChat}
             >
-              Try Full AI Experience
-              <ChevronRight className="w-4 h-4" />
+              <MessageCircle className="w-4 h-4" />
+              Start Chatting with AI
             </Button>
           </motion.div>
         </motion.div>

@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Moon, Sun, Search, Menu, X, Leaf } from "lucide-react";
 import { useDarkMode } from "@/hooks/useDarkMode";
 import { Button } from "@/components/ui/button";
+import { openNoupeChat } from "@/lib/chat";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -24,7 +25,7 @@ export default function Navbar() {
     { label: "Plants", href: "/category/plants" },
     { label: "Ecosystems", href: "/category/ecosystems" },
     { label: "Conservation", href: "#conservation" },
-    { label: "AI Assistant", href: "/ai-assistant" },
+    { label: "AI Assistant", href: "#ai-chat" },
   ];
 
   return (
@@ -50,7 +51,9 @@ export default function Navbar() {
               <button
                 key={link.label}
                 onClick={() => {
-                  if (link.href.startsWith("/")) {
+                  if (link.href === "#ai-chat") {
+                    openNoupeChat();
+                  } else if (link.href.startsWith("/")) {
                     setLocation(link.href);
                   } else if (link.href.startsWith("#")) {
                     if (window.location.pathname === "/") {
@@ -110,7 +113,9 @@ export default function Navbar() {
               key={link.label}
               onClick={() => {
                 setIsMobileMenuOpen(false);
-                if (link.href.startsWith("/")) {
+                if (link.href === "#ai-chat") {
+                  openNoupeChat();
+                } else if (link.href.startsWith("/")) {
                   setLocation(link.href);
                 } else if (link.href.startsWith("#")) {
                   if (window.location.pathname === "/") {

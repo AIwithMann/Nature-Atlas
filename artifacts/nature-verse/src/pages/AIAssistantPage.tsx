@@ -1,98 +1,75 @@
-import { useState, useRef, useEffect } from "react";
+import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowLeft, Send, Bot, Leaf, Sparkles, User, Loader2 } from "lucide-react";
+import { ArrowLeft, Bot, Leaf, MessageCircle, Sparkles, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { openNoupeChat } from "@/lib/chat";
 
-interface Message {
-  role: "user" | "assistant";
-  text: string;
-}
-
-const prompts = [
-  "Why are mangrove forests important?",
-  "Tell me about Asiatic lions",
-  "Which plants are native to India?",
-  "Why do leaves change color?",
-  "Explain the food chain",
+const capabilities = [
+  { icon: "🦁", label: "Wildlife & Animals", desc: "From apex predators to micro-organisms" },
+  { icon: "🌿", label: "Plants & Fungi", desc: "Forests, medicinal herbs, ancient trees" },
+  { icon: "🌊", label: "Ecosystems", desc: "Oceans, rainforests, deserts & more" },
+  { icon: "♻️", label: "Conservation", desc: "Threats, solutions, and how you can help" },
 ];
-
-const mockResponses: Record<string, string> = {
-  "Why are mangrove forests important?":
-    "Mangrove forests are among the most productive ecosystems on Earth. They protect coastlines from erosion and storm surges, serve as nurseries for 75% of tropical commercial fish species, sequester up to 5 times more carbon than terrestrial forests, and filter pollutants from water. They also support incredibly rich biodiversity, from mudskippers to Bengal tigers.",
-  "Tell me about Asiatic lions":
-    "Asiatic lions (Panthera leo persica) are slightly smaller than their African cousins and have a distinctive fold of skin on their belly. Today, they survive only in Gujarat's Gir Forest, India — the last wild population of about 674 individuals. Unlike African lions, male Asiatic lions rarely live in large prides.",
-  "Which plants are native to India?":
-    "India is incredibly biodiverse! Some iconic native plants include: the Banyan tree (national tree), Lotus (national flower), Neem (Azadirachta indica), Tulsi (Holy Basil), Ashoka tree, and medicinal treasures like Brahmi and Amla. The Western Ghats alone contain over 4,000 endemic plant species.",
-  "Why do leaves change color?":
-    "During autumn, decreasing daylight and cooler temperatures signal trees to stop producing chlorophyll — the green pigment essential for photosynthesis. As chlorophyll breaks down, other pigments become visible: carotenoids create yellows and oranges, while anthocyanins (produced in response to bright light and cold) create brilliant reds and purples.",
-  "Explain the food chain":
-    "A food chain describes who eats whom in an ecosystem. It starts with producers (plants using photosynthesis), followed by primary consumers (herbivores), secondary consumers (carnivores that eat herbivores), and tertiary consumers (apex predators). Decomposers like fungi and bacteria break down dead matter, recycling nutrients back to producers. In reality, most ecosystems form complex food webs rather than simple chains.",
-};
 
 export default function AIAssistantPage() {
   const [, setLocation] = useLocation();
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "assistant",
-      text: "Hello! I'm your NatureVerse AI guide. Ask me anything about the natural world — from ancient ecosystems to the tiniest organisms. I can answer questions about animals, plants, conservation, ecology, and more.",
-    },
-  ]);
-  const [input, setInput] = useState("");
-  const [isTyping, setIsTyping] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
-
-  const handleSend = (text: string) => {
-    if (!text.trim()) return;
-    setInput("");
-    setMessages((prev) => [...prev, { role: "user", text }]);
-    setIsTyping(true);
-
-    // Simulate AI thinking
-    setTimeout(() => {
-      const response =
-        mockResponses[text] ||
-        `That's a fascinating question about ${text.toLowerCase()}! NatureVerse AI is continuously learning. I can provide detailed answers about specific species, ecosystems, conservation efforts, and ecological concepts. Try asking about one of our suggested topics, or rephrase your question with a species or ecosystem name.`;
-      setMessages((prev) => [...prev, { role: "assistant", text: response }]);
-      setIsTyping(false);
-    }, 1200);
-  };
+    const timer = setTimeout(() => {
+      openNoupeChat();
+    }, 600);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-1 pt-20 pb-4">
-        <div className="container mx-auto px-4 md:px-12 h-[calc(100vh-5rem)]">
+      <main className="flex-1 pt-24 pb-12">
+        <div className="container mx-auto px-6 md:px-12 max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="h-full flex flex-col max-w-4xl mx-auto"
           >
             <Button
               variant="ghost"
-              className="mb-3 gap-2 text-muted-foreground hover:text-foreground self-start"
+              className="mb-8 gap-2 text-muted-foreground hover:text-foreground"
               onClick={() => setLocation("/")}
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Home
             </Button>
 
-            {/* Chat Window */}
-            <div className="flex-1 rounded-3xl border border-border bg-card overflow-hidden shadow-xl flex flex-col">
-              {/* Header */}
-              <div className="flex items-center gap-3 px-6 py-4 border-b border-border bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(153,50%,22%)] shrink-0">
+            {/* Header */}
+            <div className="text-center mb-12">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 mb-6">
+                <Bot className="w-8 h-8 text-primary" />
+              </div>
+              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+                NatureVerse AI Assistant
+              </h1>
+              <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+                Your intelligent guide to the natural world. Ask anything — the chat assistant is ready for you.
+              </p>
+            </div>
+
+            {/* Chat card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+              className="rounded-3xl border border-border bg-card overflow-hidden shadow-xl mb-10"
+            >
+              {/* Header bar */}
+              <div className="flex items-center gap-3 px-6 py-5 bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(153,50%,22%)]">
                 <div className="p-2 rounded-full bg-white/20">
                   <Leaf className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-white font-semibold text-base">NatureVerse AI</h3>
+                  <h3 className="text-white font-semibold">NatureVerse AI</h3>
                   <p className="text-white/70 text-xs">Your intelligent nature guide</p>
                 </div>
                 <div className="ml-auto flex items-center gap-2">
@@ -101,94 +78,55 @@ export default function AIAssistantPage() {
                 </div>
               </div>
 
-              {/* Messages */}
-              <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-4">
-                {messages.map((msg, i) => (
-                  <div
-                    key={i}
-                    className={`flex items-start gap-3 ${msg.role === "user" ? "flex-row-reverse" : ""}`}
-                  >
-                    <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
-                        msg.role === "assistant"
-                          ? "bg-primary/15"
-                          : "bg-muted"
-                      }`}
-                    >
-                      {msg.role === "assistant" ? (
-                        <Bot className="w-4 h-4 text-primary" />
-                      ) : (
-                        <User className="w-4 h-4 text-muted-foreground" />
-                      )}
-                    </div>
-                    <div
-                      className={`rounded-2xl px-4 py-3 max-w-[85%] ${
-                        msg.role === "assistant"
-                          ? "bg-muted rounded-tl-sm text-foreground"
-                          : "bg-primary rounded-tr-sm text-primary-foreground"
-                      }`}
-                    >
-                      <p className="text-sm leading-relaxed whitespace-pre-wrap">{msg.text}</p>
-                    </div>
-                  </div>
-                ))}
-                {isTyping && (
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center flex-shrink-0">
-                      <Bot className="w-4 h-4 text-primary" />
-                    </div>
-                    <div className="bg-muted rounded-2xl rounded-tl-sm px-4 py-3">
-                      <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
-                    </div>
-                  </div>
-                )}
-                <div ref={messagesEndRef} />
-              </div>
-
-              {/* Suggested Prompts */}
-              {messages.length <= 2 && (
-                <div className="px-4 md:px-6 pb-2 flex flex-wrap gap-2">
-                  {prompts.map((prompt) => (
-                    <button
-                      key={prompt}
-                      onClick={() => handleSend(prompt)}
-                      className="text-xs px-3 py-2 rounded-full border border-border bg-muted text-muted-foreground hover:border-primary hover:text-primary transition-all duration-200 hover:scale-105"
-                    >
-                      {prompt}
-                    </button>
-                  ))}
+              {/* Content */}
+              <div className="p-8 text-center">
+                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <MessageCircle className="w-8 h-8 text-primary" />
                 </div>
-              )}
-
-              {/* Input */}
-              <div className="px-4 pb-4 md:px-6 md:pb-6 shrink-0">
-                <div className="flex items-center gap-3 bg-muted rounded-2xl px-4 py-3 border border-border focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
-                  <input
-                    type="text"
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    onKeyDown={(e) => e.key === "Enter" && handleSend(input)}
-                    placeholder="Ask anything about nature..."
-                    className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground text-sm focus:outline-none"
-                  />
-                  <Button
-                    size="icon"
-                    className="rounded-full w-9 h-9 flex-shrink-0 bg-primary hover:bg-primary/90"
-                    onClick={() => handleSend(input)}
-                    disabled={!input.trim() || isTyping}
-                  >
-                    <Send className="w-4 h-4" />
-                  </Button>
-                </div>
-                <p className="text-xs text-muted-foreground mt-2 text-center">
-                  <Sparkles className="w-3 h-3 inline mr-1" />
-                  AI responses are for educational purposes. Always verify with scientific sources.
+                <h2 className="text-xl font-semibold text-foreground mb-2">
+                  The AI chat is opening for you
+                </h2>
+                <p className="text-muted-foreground text-sm mb-6 max-w-md mx-auto">
+                  Look for the chat bubble in the bottom-right corner of your screen. If it didn't open automatically, click the button below.
                 </p>
+                <Button
+                  className="rounded-full gap-2 px-8 h-12 bg-primary hover:bg-primary/90 text-primary-foreground"
+                  onClick={openNoupeChat}
+                >
+                  <Zap className="w-4 h-4" />
+                  Open AI Chat
+                </Button>
               </div>
+            </motion.div>
+
+            {/* Capabilities grid */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+              {capabilities.map((cap, i) => (
+                <motion.button
+                  key={cap.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 + i * 0.08 }}
+                  onClick={openNoupeChat}
+                  className="rounded-2xl border border-border bg-card p-4 text-left hover:border-primary hover:shadow-md transition-all duration-200 group cursor-pointer"
+                >
+                  <span className="text-2xl mb-3 block">{cap.icon}</span>
+                  <p className="font-semibold text-foreground text-sm group-hover:text-primary transition-colors">
+                    {cap.label}
+                  </p>
+                  <p className="text-muted-foreground text-xs mt-1">{cap.desc}</p>
+                </motion.button>
+              ))}
             </div>
+
+            <p className="text-xs text-muted-foreground text-center">
+              <Sparkles className="w-3 h-3 inline mr-1" />
+              AI responses are for educational purposes. Always verify with scientific sources.
+            </p>
           </motion.div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 }
