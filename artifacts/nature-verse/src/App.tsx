@@ -9,8 +9,6 @@ import EncyclopediaPage from "@/pages/EncyclopediaPage";
 import CategoryPage from "@/pages/CategoryPage";
 import SpeciesDetailPage from "@/pages/SpeciesDetailPage";
 import ConservationDetailPage from "@/pages/ConservationDetailPage";
-import AIAssistantPage from "@/pages/AIAssistantPage";
-
 const queryClient = new QueryClient();
 
 function Router() {
@@ -21,7 +19,6 @@ function Router() {
       <Route path="/category/:id" component={CategoryPage} />
       <Route path="/species/:id" component={SpeciesDetailPage} />
       <Route path="/conservation/:id" component={ConservationDetailPage} />
-      <Route path="/ai-assistant" component={AIAssistantPage} />
       <Route component={NotFound} />
     </Switch>
   );

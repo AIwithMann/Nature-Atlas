@@ -3,7 +3,6 @@ import Hero from "@/components/Hero";
 import CategoriesGrid from "@/components/CategoriesGrid";
 import FeaturedSpecies from "@/components/FeaturedSpecies";
 import StatsSection from "@/components/StatsSection";
-import AIAssistant from "@/components/AIAssistant";
 import ConservationSection from "@/components/ConservationSection";
 import NatureFact from "@/components/NatureFact";
 import Footer from "@/components/Footer";
@@ -17,7 +16,6 @@ export default function LandingPage() {
         <CategoriesGrid />
         <FeaturedSpecies />
         <StatsSection />
-        <AIAssistant />
         <ConservationSection />
         <NatureFact />
       </main>
