@@ -1,0 +1,38 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "v9BDTQ5ld90xpLCWC-jA9"
+uri = "file://artifacts/nature-verse/public/images/hero.jpg"
+type = "image"
+title = "stunning misty forest mountains landscape nature photography"
+
+[[outputs]]
+id = "c6gopS7lJCNOWncznLiE7"
+uri = "file://artifacts/nature-verse/public/images/tiger.jpg"
+type = "image"
+title = "bengal tiger in the wild jungle"
+
+[[outputs]]
+id = "UcTfVz5Vkv7t_gwzYt5qc"
+uri = "file://artifacts/nature-verse/public/images/blue-whale.jpg"
+type = "image"
+title = "blue whale underwater swimming"
+
+[[outputs]]
+id = "4Hg0d913B5ZrRAxZR-7hs"
+uri = "file://artifacts/nature-verse/public/images/monarch.jpg"
+type = "image"
+title = "monarch butterfly on vibrant flower"
+
+[[outputs]]
+id = "1qFBzS69tvdwxFR4QIOqu"
+uri = "file://artifacts/nature-verse/public/images/sequoia.jpg"
+type = "image"
+title = "giant sequoia trees towering forest"
+
+[[outputs]]
+id = "ZnR_uv6nufE-2whdo-_RZ"
+uri = "file://artifacts/nature-verse/public/images/snow-leopard.jpg"
+type = "image"
+title = "snow leopard in snowy mountains"

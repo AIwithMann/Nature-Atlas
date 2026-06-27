@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "NatureVerse AI"
+version = "1.0.0"
+id = "artifacts/nature-verse"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22347
+
+[services.development]
+run = "pnpm --filter @workspace/nature-verse run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/nature-verse", "run", "build" ]
+publicDir = "artifacts/nature-verse/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22347"
+BASE_PATH = "/"

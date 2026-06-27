@@ -1,0 +1,222 @@
+# Build a Modern AI Nature Encyclopedia Website
+
+Create a fully responsive, modern, visually stunning website called **NatureVerse AI**.
+
+The website should feel like a premium educational platform similar to National Geographic, Britannica, and Apple—clean, elegant, immersive, and easy to navigate. Avoid generic AI-generated layouts.
+
+## Overall Theme
+
+Use a nature-inspired color palette:
+
+* Deep Forest Green (#1B4332)
+* Emerald Green (#2D6A4F)
+* Sage Green (#95D5B2)
+* Earth Brown (#8B5E3C)
+* White backgrounds with subtle gradients
+* Soft glassmorphism where appropriate
+* Rounded corners (16–24px)
+* Smooth animations
+* Modern typography (Poppins or Inter)
+
+The website must support Dark Mode and Light Mode.
+
+---
+
+# Landing Page
+
+Create a full-screen hero section.
+
+Background:
+A beautiful nature scene with forests, mountains, rivers, birds, butterflies, and wildlife.
+
+Hero Title:
+
+"Explore Nature with AI"
+
+Subtitle:
+
+Discover thousands of plants, animals, ecosystems, and natural wonders through an intelligent AI-powered encyclopedia.
+
+Primary CTA:
+Explore Encyclopedia
+
+Secondary CTA:
+Ask Nature AI
+
+Include subtle floating leaves and smooth parallax scrolling.
+
+---
+
+# Navigation Bar
+
+Sticky navigation.
+
+Logo:
+NatureVerse AI
+
+Navigation Items:
+
+* Home
+* Animals
+* Plants
+* Ecosystems
+* Conservation
+* AI Assistant
+* About
+
+Right side:
+
+* Search bar
+* Dark mode toggle
+
+---
+
+# Categories Section
+
+Display attractive category cards in a responsive grid.
+
+Cards:
+🐘 Animals
+🌳 Plants
+🦋 Insects
+🐟 Marine Life
+🌎 Ecosystems
+🌸 Flowers
+🍄 Fungi
+🐍 Reptiles
+🐦 Birds
+🌿 Medicinal Plants
+
+Each card should have:
+
+* High-quality illustration
+* Hover animation
+* Shadow effects
+* "Explore" button
+
+---
+
+# Featured Species
+
+Create a beautiful card carousel.
+
+Each card contains:
+
+* Large image
+* Scientific name
+* Common name
+* Habitat
+* Conservation status badge
+* Short description
+* Learn More button
+
+---
+
+# AI Assistant Section
+
+Create a premium chatbot section.
+
+Large rounded chat window.
+
+Placeholder:
+
+"Ask anything about nature..."
+
+Example questions:
+
+* Why are mangrove forests important?
+* Tell me about Asiatic lions.
+* Which plants are native to India?
+* Why do leaves change color?
+* Explain the food chain.
+
+Include:
+
+* Chat icon
+* Send button
+* Suggested prompts
+
+Do not implement chatbot logic yet.
+Design only.
+
+---
+
+# Statistics Section
+
+Animated counters.
+
+Examples:
+
+* 12,000+ Species
+* 3,500+ Plants
+* 950+ Birds
+* 500+ Ecosystems
+
+---
+
+# Conservation Section
+
+Create beautiful informational cards about:
+
+* Climate Change
+* Endangered Species
+* Forest Conservation
+* Ocean Protection
+* Wildlife Protection
+
+Each card should include an icon, short description, and "Read More" button.
+
+---
+
+# Daily Nature Fact
+
+A highlighted section displaying a random interesting nature fact in a beautiful card.
+
+Example:
+
+"Honey never spoils. Archaeologists have discovered edible honey inside ancient Egyptian tombs."
+
+---
+
+# Footer
+
+Include:
+
+* About NatureVerse
+* Quick Links
+* Contact
+* Social Icons
+* Newsletter Subscription
+* Copyright
+
+---
+
+# Design Requirements
+
+Use smooth fade-in animations while scrolling.
+
+Hover animations should feel natural.
+
+Use subtle gradients instead of flat colors.
+
+Spacing should be generous.
+
+Icons should be modern and consistent.
+
+Avoid clutter.
+
+The website should look handcrafted rather than AI-generated.
+
+---
+
+# Technical Requirements
+
+* Fully responsive for desktop, tablet, and mobile
+* Clean component structure
+* Fast loading
+* Semantic HTML
+* Accessible color contrast
+* Placeholder images from Unsplash or similar services
+* Ready for future chatbot integration
+
+Generate the complete frontend with reusable components and a polished UI.
