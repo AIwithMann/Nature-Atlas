@@ -1,10 +1,12 @@
 import { useRef } from "react";
+import { useLocation } from "wouter";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 const species = [
   {
+    id: "bengal-tiger",
     name: "Bengal Tiger",
     scientific: "Panthera tigris tigris",
     image: "/images/tiger.jpg",
@@ -14,6 +16,7 @@ const species = [
     desc: "The largest wild cat species, known for their power and strength. A keystone species crucial for ecosystem health."
   },
   {
+    id: "blue-whale",
     name: "Blue Whale",
     scientific: "Balaenoptera musculus",
     image: "/images/blue-whale.jpg",
@@ -23,6 +26,7 @@ const species = [
     desc: "The largest animal known to have ever existed. Their tongues can weigh as much as an elephant."
   },
   {
+    id: "monarch-butterfly",
     name: "Monarch Butterfly",
     scientific: "Danaus plexippus",
     image: "/images/monarch.jpg",
@@ -32,6 +36,7 @@ const species = [
     desc: "Known for their incredible mass migration, travelling thousands of miles to wintering grounds."
   },
   {
+    id: "giant-sequoia",
     name: "Giant Sequoia",
     scientific: "Sequoiadendron giganteum",
     image: "/images/sequoia.jpg",
@@ -41,6 +46,7 @@ const species = [
     desc: "The most massive trees on Earth. Some living specimens are over 3,000 years old."
   },
   {
+    id: "snow-leopard",
     name: "Snow Leopard",
     scientific: "Panthera uncia",
     image: "/images/snow-leopard.jpg",
@@ -52,6 +58,7 @@ const species = [
 ];
 
 export default function FeaturedSpecies() {
+  const [, setLocation] = useLocation();
   const containerRef = useRef(null);
 
   return (
@@ -63,7 +70,9 @@ export default function FeaturedSpecies() {
             Discover the most fascinating organisms sharing our planet. Their survival is intertwined with our own.
           </p>
         </div>
-        <Button variant="outline" className="rounded-full shrink-0">View All Species</Button>
+        <Button variant="outline" className="rounded-full shrink-0" onClick={() => setLocation("/encyclopedia")}>
+          View All Species
+        </Button>
       </div>
 
       <div className="flex gap-6 px-6 md:px-12 overflow-x-auto pb-12 snap-x snap-mandatory hide-scrollbar" style={{ scrollbarWidth: 'none' }}>
@@ -107,7 +116,11 @@ export default function FeaturedSpecies() {
               </p>
               
               <div className="mt-auto pt-4 border-t border-border">
-                <Button variant="ghost" className="w-full justify-between group/btn text-primary hover:text-primary hover:bg-primary/5">
+                <Button
+                  variant="ghost"
+                  className="w-full justify-between group/btn text-primary hover:text-primary hover:bg-primary/5"
+                  onClick={() => setLocation(`/species/${item.id}`)}
+                >
                   Learn More
                   <span className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center group-hover/btn:bg-primary group-hover/btn:text-primary-foreground transition-colors">
                     →

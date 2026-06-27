@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useLocation } from "wouter";
 import { ArrowRight, Leaf, Bug, Fish, Globe, Flower2, Shell, Bird, TestTube2, Wind, PawPrint } from "lucide-react";
 
 const categories = [
@@ -15,6 +16,7 @@ const categories = [
 ];
 
 export default function CategoriesGrid() {
+  const [, setLocation] = useLocation();
   return (
     <section id="categories" className="py-24 bg-background">
       <div className="container mx-auto px-6 md:px-12">
@@ -36,6 +38,7 @@ export default function CategoriesGrid() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
                 className="group relative rounded-2xl bg-card border border-border p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col items-center text-center"
+                onClick={() => setLocation(`/category/${category.id}`)}
               >
                 <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-4 ${category.color} group-hover:scale-110 transition-transform duration-300`}>
                   <Icon className="w-8 h-8" />

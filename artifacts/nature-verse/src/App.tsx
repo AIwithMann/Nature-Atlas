@@ -5,6 +5,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import LandingPage from "@/pages/LandingPage";
+import EncyclopediaPage from "@/pages/EncyclopediaPage";
+import CategoryPage from "@/pages/CategoryPage";
+import SpeciesDetailPage from "@/pages/SpeciesDetailPage";
+import ConservationDetailPage from "@/pages/ConservationDetailPage";
+import AIAssistantPage from "@/pages/AIAssistantPage";
 
 const queryClient = new QueryClient();
 
@@ -12,6 +17,11 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={LandingPage} />
+      <Route path="/encyclopedia" component={EncyclopediaPage} />
+      <Route path="/category/:id" component={CategoryPage} />
+      <Route path="/species/:id" component={SpeciesDetailPage} />
+      <Route path="/conservation/:id" component={ConservationDetailPage} />
+      <Route path="/ai-assistant" component={AIAssistantPage} />
       <Route component={NotFound} />
     </Switch>
   );

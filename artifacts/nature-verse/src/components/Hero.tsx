@@ -1,8 +1,10 @@
 import { motion, useScroll, useTransform } from "framer-motion";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 export default function Hero() {
+  const [, setLocation] = useLocation();
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 1000], [0, 300]);
   const opacity = useTransform(scrollY, [0, 500], [1, 0]);
@@ -67,11 +69,13 @@ export default function Hero() {
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" className="rounded-full text-base px-8 h-14 bg-primary hover:bg-primary/90 text-primary-foreground">
+            <Button size="lg" className="rounded-full text-base px-8 h-14 bg-primary hover:bg-primary/90 text-primary-foreground"
+              onClick={() => setLocation("/encyclopedia")}>
               Explore Encyclopedia
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
-            <Button size="lg" variant="outline" className="rounded-full text-base px-8 h-14 bg-white/10 hover:bg-white/20 text-white border-white/30 backdrop-blur-md">
+            <Button size="lg" variant="outline" className="rounded-full text-base px-8 h-14 bg-white/10 hover:bg-white/20 text-white border-white/30 backdrop-blur-md"
+              onClick={() => setLocation("/ai-assistant")}>
               Ask Nature AI
             </Button>
           </div>

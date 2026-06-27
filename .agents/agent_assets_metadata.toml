@@ -1,5 +1,46 @@
 uploads = []
-generated = []
+
+[[generated]]
+id = "a4H3InqFObDERZiK0lyuF"
+uri = "file://artifacts/nature-verse/public/images/eagle.png"
+type = "image"
+title = "golden eagle"
+
+[[generated]]
+id = "FnNkGGIIOZDfl5UIQBfxd"
+uri = "file://artifacts/nature-verse/public/images/panda.png"
+type = "image"
+title = "giant panda"
+
+[[generated]]
+id = "dyEysp_OmAc2iW-zQR68O"
+uri = "file://artifacts/nature-verse/public/images/shark.png"
+type = "image"
+title = "great white shark"
+
+[[generated]]
+id = "wqhHdkSiLolWnfBJCXxzE"
+uri = "file://artifacts/nature-verse/public/images/baobab.png"
+type = "image"
+title = "baobab tree"
+
+[[generated]]
+id = "x8cG_TVtUHmlbZfBMN7MJ"
+uri = "file://artifacts/nature-verse/public/images/komodo.png"
+type = "image"
+title = "komodo dragon"
+
+[[generated]]
+id = "3nYD7w_SIEiV9wqGYxFnB"
+uri = "file://artifacts/nature-verse/public/images/puffin.png"
+type = "image"
+title = "atlantic puffin"
+
+[[generated]]
+id = "J0Rs5zhjsnID96_zWT9mH"
+uri = "file://artifacts/nature-verse/public/images/rhino.png"
+type = "image"
+title = "black rhino"
 
 [[outputs]]
 id = "v9BDTQ5ld90xpLCWC-jA9"

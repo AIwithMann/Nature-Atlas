@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useLocation } from "wouter";
 import { Thermometer, AlertTriangle, Trees, Waves, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -51,6 +52,7 @@ const cards = [
 ];
 
 export default function ConservationSection() {
+  const [, setLocation] = useLocation();
   return (
     <section id="conservation" className="py-24 bg-muted/30 dark:bg-muted/10">
       <div className="container mx-auto px-6 md:px-12">
@@ -98,6 +100,7 @@ export default function ConservationSection() {
                       variant="ghost"
                       size="sm"
                       className="px-0 text-primary hover:text-primary/80 hover:bg-transparent font-semibold text-sm gap-1 group/btn"
+                      onClick={() => setLocation(`/conservation/${card.id}`)}
                       data-testid={`button-readmore-${card.title.toLowerCase().replace(/\s/g, "-")}`}
                     >
                       Read More

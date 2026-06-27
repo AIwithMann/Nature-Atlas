@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Moon, Sun, Search, Menu, X, Leaf } from "lucide-react";
 import { useDarkMode } from "@/hooks/useDarkMode";
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { isDark, toggle } = useDarkMode();
+  const [, setLocation] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,11 +20,11 @@ export default function Navbar() {
 
   const navLinks = [
     { label: "Home", href: "/" },
-    { label: "Animals", href: "#animals" },
-    { label: "Plants", href: "#plants" },
-    { label: "Ecosystems", href: "#ecosystems" },
+    { label: "Animals", href: "/category/animals" },
+    { label: "Plants", href: "/category/plants" },
+    { label: "Ecosystems", href: "/category/ecosystems" },
     { label: "Conservation", href: "#conservation" },
-    { label: "AI Assistant", href: "#ai" },
+    { label: "AI Assistant", href: "/ai-assistant" },
   ];
 
   return (
@@ -46,20 +47,33 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-8">
           <div className="flex items-center gap-6">
             {navLinks.map((link) => (
-              <a
+              <button
                 key={link.label}
-                href={link.href}
-                className={`text-sm font-medium hover:text-primary transition-colors ${
+                onClick={() => {
+                  if (link.href.startsWith("/")) {
+                    setLocation(link.href);
+                  } else if (link.href.startsWith("#")) {
+                    if (window.location.pathname === "/") {
+                      const el = document.querySelector(link.href);
+                      el?.scrollIntoView({ behavior: "smooth" });
+                    } else {
+                      setLocation("/" + link.href);
+                    }
+                  }
+                }}
+                className={`text-sm font-medium hover:text-primary transition-colors cursor-pointer bg-transparent border-none p-0 ${
                   isScrolled ? "text-muted-foreground" : "text-white/90 hover:text-white"
                 }`}
               >
                 {link.label}
-              </a>
+              </button>
             ))}
           </div>
 
           <div className="flex items-center gap-4">
-            <button className={`p-2 rounded-full hover:bg-black/10 transition-colors ${isScrolled ? "text-foreground" : "text-white"}`}>
+            <button
+              onClick={() => setLocation("/encyclopedia")}
+              className={`p-2 rounded-full hover:bg-black/10 transition-colors ${isScrolled ? "text-foreground" : "text-white"}`}>
               <Search className="h-5 w-5" />
             </button>
             <button 
@@ -92,14 +106,25 @@ export default function Navbar() {
       {isMobileMenuOpen && (
         <div className="absolute top-full left-0 right-0 bg-background border-b border-border shadow-lg p-6 flex flex-col gap-4 md:hidden">
           {navLinks.map((link) => (
-            <a
+            <button
               key={link.label}
-              href={link.href}
-              className="text-lg font-medium text-foreground py-2 border-b border-border/50"
-              onClick={() => setIsMobileMenuOpen(false)}
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                if (link.href.startsWith("/")) {
+                  setLocation(link.href);
+                } else if (link.href.startsWith("#")) {
+                  if (window.location.pathname === "/") {
+                    const el = document.querySelector(link.href);
+                    el?.scrollIntoView({ behavior: "smooth" });
+                  } else {
+                    setLocation("/" + link.href);
+                  }
+                }
+              }}
+              className="text-lg font-medium text-foreground py-2 border-b border-border/50 text-left bg-transparent border-none cursor-pointer"
             >
               {link.label}
-            </a>
+            </button>
           ))}
           <div className="pt-4 flex items-center gap-4">
             <div className="relative flex-1">

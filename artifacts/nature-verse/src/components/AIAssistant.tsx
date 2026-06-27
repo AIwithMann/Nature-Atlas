@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Send, Bot, Leaf, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ const mockMessages = [
 ];
 
 export default function AIAssistant() {
+  const [, setLocation] = useLocation();
   const [input, setInput] = useState("");
   const [selectedPrompt, setSelectedPrompt] = useState<string | null>(null);
 
@@ -146,7 +148,11 @@ export default function AIAssistant() {
             transition={{ delay: 0.4 }}
             className="mt-8 text-center"
           >
-            <Button variant="outline" className="rounded-full gap-2 px-6 h-12 border-primary text-primary hover:bg-primary/10">
+            <Button
+              variant="outline"
+              className="rounded-full gap-2 px-6 h-12 border-primary text-primary hover:bg-primary/10"
+              onClick={() => setLocation("/ai-assistant")}
+            >
               Try Full AI Experience
               <ChevronRight className="w-4 h-4" />
             </Button>
